@@ -1,0 +1,4 @@
+# 本项目依赖 requests（用于向本地 Ollama 服务发送 HTTP 请求）。
+# 安装：py -m pip install -r requirements.txt
+# 其余模块（json、argparse、random、pathlib、datetime）均为标准库，无需安装。
+requests>=2.31

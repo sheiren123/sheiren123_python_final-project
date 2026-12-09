@@ -1,0 +1,27 @@
+# 运行产生的数据：词库文件、损坏备份，一律不进仓库
+data/
+*.bak-*
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# 开发日志：只用于撰写报告，不进公开仓库
+docs/DEVLOG.md
+
+# 编辑器与系统杂项
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 临时文件
+*.tmp
+*.log
