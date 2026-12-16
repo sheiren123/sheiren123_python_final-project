@@ -271,5 +271,8 @@ py main.py --data D:\temp\w3                # 选 3，看标题「已掌握 N �
 
 - 作者：陈天佑（学号：26029100030，行政班级：260027）
 - 完成日期：2026-12-21
-- 仓库地址：https://gitee.com/chenwuren/python-wordcard （公开，未登录可直接打开）
+- 仓库地址：
+  - Gitee：https://gitee.com/chenwuren/python-wordcard
+  - GitHub：https://github.com/sheiren123/sheiren123_python_final-project
+  - 以上均为公开仓库，未登录可直接打开
 - 运行环境：Windows 11 + Python 3.14.7 + Ollama 0.40.21 + qwen2.5:1.5b
