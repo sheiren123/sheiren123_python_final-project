@@ -248,7 +248,12 @@ def add_card(
         "mastered": False,
     }
     library["words"].append(entry)
-    save_library(library, library_path)
+    try:
+        save_library(library, library_path)
+    except Exception:
+        # 写盘失败时回滚内存，保持内存与磁盘一致
+        library["words"].pop()
+        raise
     return True, f"已添加「{display_word}」"
 
 
@@ -268,8 +273,14 @@ def set_mastered(
     if entry is None:
         return False, f"词库里没有「{word}」，无法标记"
 
+    old_value = entry.get("mastered", False)
     entry["mastered"] = bool(mastered)
-    save_library(library, library_path)
+    try:
+        save_library(library, library_path)
+    except Exception:
+        # 写盘失败时回滚内存，避免退出进度与磁盘不一致
+        entry["mastered"] = old_value
+        raise
     state = "已掌握" if entry["mastered"] else "未掌握"
     return True, f"「{entry['word']}」已标记为{state}"
 
@@ -284,15 +295,22 @@ def reset_mastered(
     输出：(被改回未掌握的词条数, 可读提示)。
     作用：/reset 用；只写一次盘，不是逐条写。
     """
-    changed = 0
+    changed_entries = []
     for entry in library["words"]:
         if entry.get("mastered"):
-            entry["mastered"] = False
-            changed += 1
+            changed_entries.append(entry)
 
-    if changed:
-        save_library(library, library_path)
-    return changed, f"已清除 {changed} 个掌握标记"
+    for entry in changed_entries:
+        entry["mastered"] = False
+
+    if changed_entries:
+        try:
+            save_library(library, library_path)
+        except Exception:
+            for entry in changed_entries:
+                entry["mastered"] = True
+            raise
+    return len(changed_entries), f"已清除 {len(changed_entries)} 个掌握标记"
 
 
 def list_unmastered(library: dict) -> list[dict]:

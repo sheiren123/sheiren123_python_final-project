@@ -2,6 +2,10 @@
 data/
 *.bak-*
 
+# 自测用的演示数据与临时清单，不进仓库
+data_demo_*/
+demo_files/
+
 # Python 缓存
 __pycache__/
 *.py[cod]

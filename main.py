@@ -216,12 +216,15 @@ def import_from_file(library: dict, file_path: Path, library_path: Path) -> dict
         words, blank = read_word_file(file_path)
     except FileNotFoundError:
         print(f"[错误] 找不到清单文件：{file_path}")
+        stats["failed"] = 1
         return stats
     except UnicodeDecodeError:
         print(f"[错误] 清单编码无法识别（既不是 UTF-8 也不是 GBK）：{file_path}")
+        stats["failed"] = 1
         return stats
     except OSError as exc:
         print(f"[错误] 读取清单失败：{file_path}（{exc.strerror or exc}）")
+        stats["failed"] = 1
         return stats
 
     stats["blank"] = blank
